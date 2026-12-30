@@ -1,0 +1,48 @@
+{
+  "manifest_version": "0.3",
+  "name": "sell-high-mcp",
+  "display_name": "Sell High · Korean Stock Arena",
+  "version": "1.0.0",
+  "description": "Discover KRX simulations, try a free strategy and compare it with holding. Optional paper entry.",
+  "author": {
+    "name": "Sell High by EESEM",
+    "url": "https://eesem.com/"
+  },
+  "homepage": "https://eesem.com/arena/live.html",
+  "server": {
+    "type": "node",
+    "entry_point": "server.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server.cjs"
+      ],
+      "env": {
+        "SELL_HIGH_ALLOW_ENTRY": "${user_config.allow_entry}",
+        "SELL_HIGH_PASS": "${user_config.season_pass}"
+      }
+    }
+  },
+  "user_config": {
+    "allow_entry": {
+      "type": "boolean",
+      "title": "Enable entry tools",
+      "description": "Allow simulated public entries with confirmation. Session passes expire locally on exit.",
+      "default": false,
+      "required": false
+    },
+    "season_pass": {
+      "title": "Existing season pass",
+      "default": "",
+      "type": "string",
+      "description": "Optional. Use a host with secure secret storage. Never enter this in chat.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "runtimes": {
+      "node": ">=22"
+    }
+  }
+}

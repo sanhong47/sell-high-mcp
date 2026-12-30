@@ -1,0 +1,22 @@
+name: Publish Sell High MCP metadata
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  registry:
+    if: github.repository == 'sanhong47/sell-high-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify the release and submit metadata
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/server.json" -o server.json
+          curl -fsSL "$(jq -r '.packages[0].identifier' server.json)" -o arena.mcpb
+          echo "$(jq -r '.packages[0].fileSha256' server.json)  arena.mcpb" | sha256sum -c -
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.59/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo 'e0ba114f5b674f9284de511a88103fbd9a3ec0020c036638ac755adca86e9808  publisher.tar.gz' | sha256sum -c -
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sanhong47/sell-high-mcp",
+  "title": "Sell High · Korean Stock Arena",
+  "description": "Compare Korean stock backtests, practice for free and join a KRX paper trading arena.",
+  "repository": {
+    "url": "https://github.com/sanhong47/sell-high-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://eesem.com/",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/sanhong47/sell-high-mcp/releases/download/v1.0.0/sell-high.mcpb",
+      "fileSha256": "76591ec14c56e677be4a1ac48f14b7227d9405f1021a507ad80860ffc957917f",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
